@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.iglesiabiblicaviviendoporfe.org/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://www.iglesiabiblicaviviendoporfe.org/assets/galeria/8.jpg</image:loc>
     </image:image>
@@ -12,6 +12,14 @@
   </url>
   <url>
     <loc>https://www.iglesiabiblicaviviendoporfe.org/confesion.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://www.iglesiabiblicaviviendoporfe.org/privacidad.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://www.iglesiabiblicaviviendoporfe.org/terminos.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>

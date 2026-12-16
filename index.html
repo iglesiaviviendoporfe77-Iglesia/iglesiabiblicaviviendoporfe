@@ -384,6 +384,8 @@ section{position:relative;padding:120px 0}
 .abrir-mapa button:hover{filter:brightness(1.15)}
 .abrir-mapa a{font-size:13.5px;font-weight:700;color:inherit;margin-top:4px}
 .mapa.cargado .abrir-mapa{display:none}
+.abrir-mapa .nota-mapa{font-size:11.5px;opacity:.7;margin-top:6px;max-width:300px}
+.abrir-mapa .nota-mapa a{font-size:inherit;margin:0}
 @media (max-width:640px){.abrir-mapa{padding:14px 16px 78px;gap:3px}.abrir-mapa svg{width:32px;height:32px;margin:0}.abrir-mapa b{font-size:16px}.abrir-mapa button{margin-top:8px;padding:10px 20px}}
 .mapa .pin{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:16px;padding:12px 18px 12px 12px;box-shadow:var(--sombra);display:flex;gap:12px;align-items:center;font-size:14px;pointer-events:none;line-height:1.3}
 .mapa .pin img{width:38px;height:38px;object-fit:contain}
@@ -411,6 +413,7 @@ footer .marca{color:#fff;margin-bottom:18px}
 .redes a{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .4s var(--ease)}
 .redes a:hover{background:var(--rojo);border-color:var(--rojo);transform:translateY(-4px)}
 .redes svg{width:19px;height:19px;fill:#fff}
+.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .legal{position:relative;margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
 .arriba{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .arriba:hover{color:#fff}
@@ -589,6 +592,15 @@ footer .marca{color:#fff;margin-bottom:18px}
   .hero h1 .l > span,.hero .bajada,.hero .acciones,.panel{transform:none;opacity:1}
   .cargador{display:none}
 }
+
+/* Accesibilidad: contraste suficiente (WCAG AA) para textos pequeños y botones */
+:root{--rojo-txt:#c8323f;--azul-txt:#2f6aae}
+.eti,.cita-grande b{color:var(--rojo-txt)}
+.menu .cta a,.collage .insignia,.btn-rojo,.hor .hoy,.pred-dest .nueva,.saltar{background:var(--rojo-txt)}
+.btn-rojo{--bg:var(--rojo-txt)}
+.hor .dia,.cr .k,.dato small,.sola .ref{color:var(--azul-txt)}
+.oscura .eti,.oscura .cita-grande b{color:#f2707a}
+.oscura .hor .dia,.oscura .cr .k,.oscura .dato small,.oscura .sola .ref{color:var(--azul-claro)}
 </style>
 </head>
 <body class="cargando">
@@ -602,6 +614,7 @@ footer .marca{color:#fff;margin-bottom:18px}
     whatsapp: "50577293961",
     facebook: "https://www.facebook.com/profile.php?id=61567839628592",
     youtube:  "https://www.youtube.com/@iglesiabiblicaviviendoporf-r5r",
+    goatcounter: "",   // analítica sin cookies: escribe aquí tu código de GoatCounter (ej. "ibvpf")
     totalFotosGaleria: 31   // fotos: assets/galeria/1.jpg … 31.jpg
   };
 </script>
@@ -895,6 +908,7 @@ footer .marca{color:#fff;margin-bottom:18px}
           <span>El Viejo, Chinandega</span>
           <button type="button" id="ver-mapa">Ver mapa aquí</button>
           <a href="https://www.google.com/maps/search/?api=1&amp;query=12.660754,-87.165626" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
+          <small class="nota-mapa">Al abrir el mapa, Google puede usar cookies. <a href="privacidad.html">Más info</a></small>
         </div>
         <div class="pin"><img src="assets/logo.png" alt="" onerror="this.remove()"><span><b>IBVPF</b><br>El Viejo, Chinandega</span></div>
       </div>
@@ -935,7 +949,7 @@ footer .marca{color:#fff;margin-bottom:18px}
       <div><h4>Reuniones</h4><ul><li>Domingo · 10:00 am</li><li>Lunes · 6:00 pm</li><li>Miércoles · 6:00 pm</li></ul></div>
       <div><h4>Contacto</h4><ul><li><a href="tel:+50577293961">+505 7729 3961</a></li><li>De Enacal media cuadra abajo</li><li>El Viejo, Chinandega</li></ul></div>
     </div>
-    <div class="legal"><span>© <span id="anio"></span> Iglesia Bíblica Viviendo por Fe</span><button class="arriba" id="arriba">Volver arriba <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div>
+    <div class="legal"><span>© <span id="anio"></span> Iglesia Bíblica Viviendo por Fe · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos de uso</a></span><button class="arriba" id="arriba">Volver arriba <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div>
   </div>
 </footer>
 
@@ -956,6 +970,8 @@ footer .marca{color:#fff;margin-bottom:18px}
 (function(){
   'use strict';
   var C = window.IGLESIA || {};
+  /* Analítica sin cookies (GoatCounter): solo se activa si hay código en la configuración */
+  if (C.goatcounter && /^[a-z0-9-]+$/i.test(C.goatcounter)){ var gc = document.createElement('script'); gc.async = true; gc.src = 'https://gc.zgo.at/count.js'; gc.setAttribute('data-goatcounter', 'https://' + C.goatcounter + '.goatcounter.com/count'); document.head.appendChild(gc); }
   var reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fino = matchMedia('(hover:hover) and (pointer:fine)').matches;
   function $(s, r){ return (r||document).querySelector(s); }
@@ -1115,19 +1131,17 @@ footer .marca{color:#fff;margin-bottom:18px}
   if (bMapa) bMapa.addEventListener('click', function(){ var m = bMapa.closest('.mapa'), f = m.querySelector('iframe[data-src]'); f.src = f.getAttribute('data-src'); m.classList.add('cargado'); });
 
   /* Galería: carga automática, arrastre y visor */
-  var carril = $('#carril'), sec = $('#galeria'), fotos = [], max = C.totalFotosGaleria || 30, pend = max, movido = false;
-  for (var i = 1; i <= max; i++) (function(n){ var im = new Image(); im.onload = function(){ fotos[n] = im.src; fin(); }; im.onerror = fin; im.src = 'assets/galeria/' + n + '.jpg'; })(i);
-  function fin(){
-    if (--pend > 0) return;
-    fotos = fotos.filter(Boolean); if (!fotos.length) return;
-    sec.hidden = false;
-    fotos.forEach(function(src, k){
-      var b = document.createElement('button'); b.setAttribute('aria-label', 'Ver foto ' + (k+1) + ' de ' + fotos.length);
-      var im = document.createElement('img'); im.src = src; im.alt = 'Momento de la iglesia ' + (k+1); im.loading = 'lazy'; im.draggable = false;
-      b.appendChild(im); b.addEventListener('click', function(){ if (!movido) abrir(k); }); carril.appendChild(b);
-    });
-    $$('.rv', sec).forEach(ver); setTimeout(actBarra, 300);
-  }
+  var carril = $('#carril'), sec = $('#galeria'), fotos = [], max = C.totalFotosGaleria || 0, movido = false;
+  // Las fotos se descargan solo cuando se acercan a la pantalla (loading="lazy"): la página abre rápido.
+  function rotular(){ $$('button', carril).forEach(function(b, k){ b.setAttribute('aria-label', 'Ver foto ' + (k+1) + ' de ' + fotos.length); b.firstChild.alt = 'Momento de la iglesia ' + (k+1); }); }
+  for (var i = 1; i <= max; i++) (function(n){
+    var src = 'assets/galeria/' + n + '.jpg'; fotos.push(src);
+    var b = document.createElement('button'), im = document.createElement('img');
+    im.src = src; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false; im.width = 600; im.height = 450;
+    im.onerror = function(){ var k = fotos.indexOf(src); if (k >= 0) fotos.splice(k, 1); b.remove(); rotular(); if (!fotos.length) sec.hidden = true; };
+    b.appendChild(im); b.addEventListener('click', function(){ if (!movido) abrir(fotos.indexOf(src)); }); carril.appendChild(b);
+  })(i);
+  if (fotos.length){ sec.hidden = false; rotular(); $$('.rv', sec).forEach(ver); setTimeout(actBarra, 300); }
   var barraG = $('#barra-gal');
   function actBarra(){ var sw = carril.scrollWidth, cw = carril.clientWidth; if (!sw) return; var vis = Math.min(1, cw / sw), m = sw - cw; barraG.style.width = (vis*100) + '%'; barraG.style.transform = 'translateX(' + (m > 0 ? (carril.scrollLeft / m) * ((1/vis) - 1) * 100 : 0) + '%)'; }
   carril.addEventListener('scroll', actBarra, {passive:true}); addEventListener('resize', actBarra);
